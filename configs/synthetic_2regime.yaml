@@ -1,0 +1,41 @@
+# Synthetic experiment configuration
+data:
+  d: 5                        # Covariance matrix dimension
+  n_regimes: 2                # Number of regimes (K)
+  n_samples_per_window: 100   # Observations per time window
+  n_windows: 2000             # Total time windows for training
+  n_windows_test: 500         # Windows for testing
+  transition_prob: 0.05       # Off-diagonal regime transition probability
+  regime_separation: 2.0      # How different regime covariances are
+  seed: 42
+
+model:
+  hidden_dim: 256             # MLP hidden dimension
+  n_layers: 4                 # Number of residual blocks
+  time_embed_dim: 128         # Sinusoidal time embedding dimension
+  regime_embed_dim: 64        # Regime embedding dimension
+  dropout: 0.1                # Dropout rate in residual blocks
+  regime_dropout: 0.2         # Regime dropout for classifier-free guidance
+
+training:
+  batch_size: 128
+  n_epochs: 200
+  lr: 1e-3
+  weight_decay: 1e-5
+  sigma: 0.0                  # Interpolation noise (0 = deterministic OT path)
+  ot_coupling: false          # Mini-batch optimal transport coupling
+  grad_clip: 1.0
+
+sampling:
+  n_steps: 50                 # Euler ODE integration steps
+  guidance_scale: 1.0         # No classifier-free guidance (diagnostics show it hurts)
+  n_posterior_samples: 20     # Samples for uncertainty quantification
+
+evaluation:
+  eval_every: 5               # Evaluate every N epochs
+  save_every: 50              # Save checkpoint every N epochs
+
+paths:
+  checkpoint_dir: checkpoints/
+  results_dir: results/
+  figures_dir: figures/
