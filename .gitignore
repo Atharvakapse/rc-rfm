@@ -1,0 +1,25 @@
+# Python bytecode & caches
+__pycache__/
+*.py[cod]
+*$py.class
+.pytest_cache/
+
+# Virtual environments
+.venv/
+venv/
+env/
+
+# Experiment outputs & checkpoints
+results/
+wandb/
+*.npz
+*.ckpt
+
+# Keep the cached financial dataset tracked
+!data/financial_cache.pt
+
+# OS & editor files
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
