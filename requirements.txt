@@ -1,0 +1,31 @@
+# RC-RFM: Regime-Conditional Riemannian Flow Matching
+# Core
+torch>=2.1.0
+numpy>=1.24.0
+scipy>=1.11.0
+
+# Flow matching
+torchdiffeq>=0.2.3       # ODE solvers for sampling
+pot>=0.9.0               # Optimal transport (mini-batch OT coupling)
+
+# Geometry
+geomstats>=2.7.0         # Riemannian geometry utilities (optional, for validation)
+
+# Baselines
+scikit-learn>=1.3.0      # Ledoit-Wolf shrinkage
+arch>=6.0.0              # GARCH / DCC-GARCH baselines
+hmmlearn>=0.3.0          # HMM for regime detection
+
+# Data
+yfinance>=0.2.28         # Financial data (Phase 2)
+pandas>=2.0.0
+fredapi>=0.5.0           # Macro data / VIX (Phase 2)
+
+# Visualization & experiment tracking
+matplotlib>=3.7.0
+seaborn>=0.12.0
+wandb>=0.15.0
+tqdm>=4.65.0
+
+# Config
+pyyaml>=6.0
